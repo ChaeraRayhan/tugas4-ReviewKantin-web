@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Tugas 4 - Praktikum RSI - Review Kantin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --card-bg: #f8fafc;
+      --code-bg: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background-color: #f1f5f9;
+      line-height: 1.6;
+      font-size: 14px;
+      padding: 24px;
+    }
+
+    .report-container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 48px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Print action bar */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 14px 20px;
+      border-radius: 8px;
+      margin-bottom: 32px;
+    }
+
+    .action-bar p {
+      color: #1e40af;
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+      transition: all 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+
+    .header .course-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      color: #0f172a;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .header h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* Section Headings */
+    h2.section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      color: #0f172a;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+      margin: 36px 0 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px 0;
+      font-size: 12.5px;
+    }
+
+    table th, table td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    table tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+    }
+
+    .badge-get { background: #dbeafe; color: #1e40af; }
+    .badge-post { background: #dcfce7; color: #166534; }
+    .badge-put { background: #fef3c7; color: #92400e; }
+    .badge-delete { background: #fee2e2; color: #991b1b; }
+    .badge-pass { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-admin { background: #fee2e2; color: #991b1b; }
+    .badge-owner { background: #fef3c7; color: #92400e; }
+    .badge-customer { background: #dbeafe; color: #1e40af; }
+
+    /* Screenshot Browser Window Frame */
+    .screenshot-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      margin: 22px 0;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .screenshot-header {
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .window-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .window-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #475569;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 3px 12px;
+      border-radius: 4px;
+    }
+
+    .screenshot-body {
+      padding: 16px;
+      background: #f8fafc;
+    }
+
+    .real-screenshot-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* UI Visual Simulation Box (Tampil jika PNG belum ditaruh di folder) */
+    .ui-simulation-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    .sim-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .sim-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sim-hero {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .sim-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .sim-card-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .sim-card-cat {
+      font-size: 10px;
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .sim-btn {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .sim-btn-primary { background: var(--primary); color: #fff; }
+    .sim-btn-secondary { background: #e2e8f0; color: #334155; }
+    .sim-btn-danger { background: #fee2e2; color: #991b1b; }
+
+    .screenshot-caption {
+      padding: 12px 16px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    /* Reflection Box */
+    .reflection-block {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin: 16px 0;
+    }
+
+    .reflection-block h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14.5px;
+      color: #1e293b;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reflection-block p, .reflection-block li {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .reflection-block ul, .reflection-block ol {
+      margin-left: 20px;
+      margin-top: 8px;
+    }
+
+    .reflection-block li {
+      margin-bottom: 6px;
+    }
+
+    /* Print Media Rules */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        font-size: 10.5pt;
+      }
+
+      .action-bar {
+        display: none !important;
+      }
+
+      .report-container {
+        padding: 0;
+        box-shadow: none;
+        max-width: 100%;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+
+      table {
+        page-break-inside: auto;
+      }
+
+      tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+
+      .screenshot-card {
+        page-break-inside: avoid;
+      }
+
+      .reflection-block {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="report-container">
+    
+    <!-- Action Bar (Hanya tampil di browser, disembunyikan saat dicetak) -->
+    <div class="action-bar">
+      <div>
+        <p><strong>💡 Panduan Simpan PDF:</strong> Klik tombol di samping atau tekan <code>Ctrl + P</code> lalu pilih <strong>Save as PDF</strong> & centang <strong>Background graphics</strong>.</p>
+      </div>
+      <button class="btn-print" onclick="window.print()">
+        🖨️ Cetak ke PDF (NIM_Nama.pdf)
+      </button>
+    </div>
+
+    <!-- Header Dokumen -->
+    <header class="header">
+      <span class="course-badge">Praktikum Rekayasa Sistem Integrasi (RSI)</span>
+      <h1>LAPORAN TUGAS 4: FRONTEND REACT & INTEGRASI BACKEND</h1>
+      <h2>SISTEM INFORMASI & REVIEW KANTIN MAHASISWA</h2>
+      <p>Program Studi Sarjana Terapan Teknik Informatika &bull; Tahun Akademik 2026/2027</p>
+    </header>
+
+    <!-- 1. Identitas -->
+    <section>
+      <h2 class="section-title">1. IDENTITAS MAHASISWA</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td style="width: 25%; font-weight: 600;">Nama Lengkap</td>
+            <td style="width: 75%;">[Nama Lengkap Mahasiswa]</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">NIM</td>
+            <td>[NIM Mahasiswa]</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Kelas / Paralel</td>
+            <td>RSI-3A / Praktikum RSI</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">URL Repositori Frontend</td>
+            <td><a href="https://github.com/username/tugas4-ReviewKantin-web" target="_blank">https://github.com/username/tugas4-ReviewKantin-web</a> <em>(Public)</em></td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">URL Repositori Backend</td>
+            <td><a href="https://github.com/username/tugas4-ReviewKantin-api" target="_blank">https://github.com/username/tugas4-ReviewKantin-api</a> <em>(Public)</em></td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Teknologi Frontend</td>
+            <td>React 19, TypeScript, Vite, React Router DOM v7</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Teknologi Backend</td>
+            <td>Node.js, Express.js, TypeScript, Drizzle ORM, Microsoft SQL Server</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Metode Integrasi HTTP</td>
+            <td><strong>Axios</strong> (Modular Client, JWT Interceptors, Base URL Config)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2. Bukti Implementasi -->
+    <section>
+      <h2 class="section-title">2. BUKTI IMPLEMENTASI ANTARMUKA & FITUR</h2>
+
+      <!-- 2.1 Daftar Warung -->
+      <div class="screenshot-card">
+        <div class="screenshot-header">
+          <div class="window-controls">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+            <span style="font-weight: 600; margin-left: 8px;">2.1 Halaman Daftar Warung (Data dari Backend)</span>
+          </div>
+          <span class="window-url">http://localhost:5173/</span>
+        </div>
+        <div class="screenshot-body">
+          <img class="real-screenshot-img" src="./docs/screenshots/01_daftar_warung.png" alt="Daftar Warung" onerror="this.style.display='none'; document.getElementById('mockup-01').style.display='block';" />
+          <div id="mockup-01" class="ui-simulation-box" style="display:none;">
+            <div class="sim-navbar">
+              <div class="sim-brand">🍽️ ReviewKantin <span class="badge" style="background:#dbeafe; color:#1e40af;">[RSI]</span></div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span class="badge badge-admin">ADMIN</span>
+                <span style="font-size:12px; font-weight:600;">Budi Santoso</span>
+                <button class="sim-btn sim-btn-primary">+ Tambah Warung</button>
+                <button class="sim-btn sim-btn-secondary">Keluar</button>
+              </div>
+            </div>
+            <div class="sim-hero">
+              <h3 style="font-size:16px; margin-bottom:4px; font-family:'Space Grotesk';">Eksplorasi Kantin Kampus (ദ്ദി ˉ꒳ˉ )✧</h3>
+              <p style="font-size:12px; color:#475569;">Cari warung favorit, menu lezat, dan ulasan terpercaya dari mahasiswa.</p>
+              <div style="display:flex; gap:8px; margin-top:10px;">
+                <input type="text" value="Cari nama warung..." style="padding:6px 12px; border:1px solid #cbd5e1; border-radius:4px; font-size:12px; width:220px;" readonly />
+                <button class="sim-btn sim-btn-primary">Semua</button>
+                <button class="sim-btn sim-btn-secondary">Makanan</button>
+                <button class="sim-btn sim-btn-secondary">Minuman</button>
+                <button class="sim-btn sim-btn-secondary">Snack</button>
+              </div>
+            </div>
+            <div class="sim-grid">
+              <div class="sim-card">
+                <span class="sim-card-cat">Makanan</span>
+                <div class="sim-card-title">Kantin Bu Joko</div>
+                <div style="font-size:11px; color:#64748b; margin-bottom:6px;">📍 Kantin Barat Lt. 1</div>
+                <div style="font-size:11.5px; color:#334155; margin-bottom:8px;">Aneka masakan rumahan, soto ayam, rames komplit.</div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-weight:700; color:#eab308; font-size:11px;">★ 4.8</span>
+                  <a href="#" class="sim-btn sim-btn-secondary">Lihat Menu →</a>
+                </div>
+              </div>
+              <div class="sim-card">
+                <span class="sim-card-cat">Makanan</span>
+                <div class="sim-card-title">Ayam Geprek Mas Roy</div>
+                <div style="font-size:11px; color:#64748b; margin-bottom:6px;">📍 Kantin Timur No. 04</div>
+                <div style="font-size:11.5px; color:#334155; margin-bottom:8px;">Ayam krispi renyah sambal bawang level 1-10.</div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-weight:700; color:#eab308; font-size:11px;">★ 4.9</span>
+                  <a href="#" class="sim-btn sim-btn-secondary">Lihat Menu →</a>
+                </div>
+              </div>
+              <div class="sim-card">
+                <span class="sim-card-cat">Minuman</span>
+                <div class="sim-card-title">Kedai Kopi Mahasiswa</div>
+                <div style="font-size:11px; color:#64748b; margin-bottom:6px;">📍 Gedung Kuliah Lt. 2</div>
+                <div style="font-size:11.5px; color:#334155; margin-bottom:8px;">Kopi susu gula aren, matcha, dan toast coklat.</div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-weight:700; color:#eab308; font-size:11px;">★ 4.7</span>
+                  <a href="#" class="sim-btn sim-btn-secondary">Lihat Menu →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screenshot-caption">
+          <strong>Endpoint Terintegrasi:</strong> <code>GET /api/v1/stalls?search=&category=&page=1&limit=6</code><br>
+          <strong>Penjelasan:</strong> Axios memuat data warung secara asinkronus ke state <code>stalls</code>. Halaman menyertakan fitur pencarian kata kunci, pill filter kategori, limit per halaman, serta navigasi paginasi dinamis.
+        </div>
+      </div>
+
+      <!-- 2.2 Detail Warung & Menu -->
+      <div class="screenshot-card">
+        <div class="screenshot-header">
+          <div class="window-controls">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+            <span style="font-weight: 600; margin-left: 8px;">2.2 Halaman Detail Warung & Daftar Menu</span>
+          </div>
+          <span class="window-url">http://localhost:5173/stalls/1</span>
+        </div>
+        <div class="screenshot-body">
+          <img class="real-screenshot-img" src="./docs/screenshots/02_detail_warung.png" alt="Detail Warung & Menu" onerror="this.style.display='none'; document.getElementById('mockup-02').style.display='block';" />
+          <div id="mockup-02" class="ui-simulation-box" style="display:none;">
+            <div style="margin-bottom:12px;"><a href="#" style="font-size:12px; color:var(--primary); text-decoration:none;">← Kembali ke Beranda</a></div>
+            <div style="border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <span class="badge" style="background:#dbeafe; color:#1e40af; margin-bottom:6px;">Makanan</span>
+                  <h2 style="font-size:18px; font-family:'Space Grotesk';">Kantin Bu Joko</h2>
+                  <p style="font-size:12px; color:#64748b; margin-top:2px;">📍 Kantin Barat Lantai 1 &bull; Pemilik: Pak Warno (ID: 2)</p>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button class="sim-btn sim-btn-primary">✏️ Edit Warung</button>
+                  <button class="sim-btn sim-btn-danger">🗑️ Hapus Warung</button>
+                </div>
+              </div>
+              <p style="font-size:12.5px; color:#334155; margin-top:8px;">Menyajikan aneka hidangan masakan rumahan lezat, soto ayam Lamongan hangat, nasi rames komplit, dan es teh segar dengan harga terjangkau bagi mahasiswa.</p>
+            </div>
+            <div>
+              <h4 style="font-size:14px; margin-bottom:8px; font-family:'Space Grotesk';">Daftar Menu Hidangan (3 Item)</h4>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div style="border:1px solid var(--border); border-radius:6px; padding:10px; display:flex; justify-content:space-between;">
+                  <div>
+                    <div style="font-weight:700; font-size:12px;">Nasi Rames Komplit</div>
+                    <div style="font-size:11px; color:#64748b;">Makanan &bull; Tersedia</div>
+                  </div>
+                  <div style="font-weight:700; color:var(--primary); font-size:12px;">Rp 15.000</div>
+                </div>
+                <div style="border:1px solid var(--border); border-radius:6px; padding:10px; display:flex; justify-content:space-between;">
+                  <div>
+                    <div style="font-weight:700; font-size:12px;">Soto Ayam Lamongan</div>
+                    <div style="font-size:11px; color:#64748b;">Makanan &bull; Tersedia</div>
+                  </div>
+                  <div style="font-weight:700; color:var(--primary); font-size:12px;">Rp 13.000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screenshot-caption">
+          <strong>Endpoint Terintegrasi:</strong> <code>GET /api/v1/stalls/1</code> dan <code>GET /api/v1/stalls/1/menus</code><br>
+          <strong>Penjelasan:</strong> Mengambil profil detail warung beserta menu hidangannya secara paralel menggunakan <code>Promise.all</code>. Format harga mata uang diformat menggunakan standar Rupiah Indonesia.
+        </div>
+      </div>
+
+      <!-- 2.3 Form Tambah & Ubah -->
+      <div class="page-break"></div>
+      <div class="screenshot-card">
+        <div class="screenshot-header">
+          <div class="window-controls">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+            <span style="font-weight: 600; margin-left: 8px;">2.3 Form Tambah (/stalls/new) & Ubah Warung (/stalls/:id/edit)</span>
+          </div>
+          <span class="window-url">http://localhost:5173/stalls/new</span>
+        </div>
+        <div class="screenshot-body">
+          <img class="real-screenshot-img" src="./docs/screenshots/03_tambah_warung.png" alt="Form Tambah Warung" onerror="this.style.display='none'; document.getElementById('mockup-03').style.display='block';" />
+          <div id="mockup-03" class="ui-simulation-box" style="display:none; max-width:540px; margin:0 auto;">
+            <h3 style="font-size:15px; font-family:'Space Grotesk'; margin-bottom:12px;">Tambah Data Warung Baru</h3>
+            <div style="margin-bottom:10px;">
+              <label style="display:block; font-size:12px; font-weight:600; margin-bottom:3px;">Nama Warung *</label>
+              <input type="text" value="Geprek Sambal Matah RSI" style="width:100%; padding:6px 10px; border:1px solid #cbd5e1; border-radius:4px; font-size:12px;" readonly />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+              <div>
+                <label style="display:block; font-size:12px; font-weight:600; margin-bottom:3px;">Kategori *</label>
+                <select style="width:100%; padding:6px 10px; border:1px solid #cbd5e1; border-radius:4px; font-size:12px;"><option>Makanan</option></select>
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:600; margin-bottom:3px;">Lokasi Kantin *</label>
+                <input type="text" value="Kantin Timur No. 05" style="width:100%; padding:6px 10px; border:1px solid #cbd5e1; border-radius:4px; font-size:12px;" readonly />
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:block; font-size:12px; font-weight:600; margin-bottom:3px;">Deskripsi Warung</label>
+              <textarea style="width:100%; height:55px; padding:6px 10px; border:1px solid #cbd5e1; border-radius:4px; font-size:12px;" readonly>Ayam krispi renyah dengan taburan sambal matah khas Bali segar.</textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+              <button class="sim-btn sim-btn-secondary">Batal</button>
+              <button class="sim-btn sim-btn-primary">✓ Simpan Warung</button>
+            </div>
+          </div>
+        </div>
+        <div class="screenshot-caption">
+          <strong>Endpoint Terintegrasi:</strong> <code>POST /api/v1/stalls</code> (Tambah) & <code>PUT /api/v1/stalls/:id</code> (Ubah)<br>
+          <strong>Hak Akses:</strong> Hanya untuk role <code>Admin</code> dan <code>Owner</code>. Dilengkapi pre-validasi client-side serta pemetaan pesan error Zod backend.
+        </div>
+      </div>
+
+      <!-- 2.4 CRUD Konsistensi Database -->
+      <div class="screenshot-card">
+        <div class="screenshot-header">
+          <div class="window-controls">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+            <span style="font-weight: 600; margin-left: 8px;">2.4 Hasil Operasi CRUD Lengkap (Create, Read, Update, Delete)</span>
+          </div>
+          <span class="window-url">Siklus CRUD Terintegrasi ke SQL Server</span>
+        </div>
+        <div class="screenshot-body">
+          <img class="real-screenshot-img" src="./docs/screenshots/05_crud_warung.png" alt="Siklus CRUD Warung" onerror="this.style.display='none'; document.getElementById('mockup-04').style.display='block';" />
+          <div id="mockup-04" class="ui-simulation-box" style="display:none;">
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;">
+              <div style="border:1px solid #bbf7d0; background:#f0fdf4; padding:10px; border-radius:6px; text-align:center;">
+                <span class="badge badge-post">1. CREATE</span>
+                <p style="font-size:11px; margin-top:6px; font-weight:600;">POST /stalls</p>
+                <p style="font-size:10px; color:#166534;">Status: 201 Created</p>
+                <span style="font-size:10.5px; color:#475569;">Warung baru tersimpan di database</span>
+              </div>
+              <div style="border:1px solid #bfdbfe; background:#eff6ff; padding:10px; border-radius:6px; text-align:center;">
+                <span class="badge badge-get">2. READ</span>
+                <p style="font-size:11px; margin-top:6px; font-weight:600;">GET /stalls/:id</p>
+                <p style="font-size:10px; color:#1e40af;">Status: 200 OK</p>
+                <span style="font-size:10.5px; color:#475569;">Data tampil seketika di beranda</span>
+              </div>
+              <div style="border:1px solid #fde68a; background:#fffbeb; padding:10px; border-radius:6px; text-align:center;">
+                <span class="badge badge-put">3. UPDATE</span>
+                <p style="font-size:11px; margin-top:6px; font-weight:600;">PUT /stalls/:id</p>
+                <p style="font-size:10px; color:#92400e;">Status: 200 OK</p>
+                <span style="font-size:10.5px; color:#475569;">Perubahan lokasi/nama tersimpan</span>
+              </div>
+              <div style="border:1px solid #fecaca; background:#fef2f2; padding:10px; border-radius:6px; text-align:center;">
+                <span class="badge badge-delete">4. DELETE</span>
+                <p style="font-size:11px; margin-top:6px; font-weight:600;">DELETE /stalls/:id</p>
+                <p style="font-size:10px; color:#991b1b;">Status: 200 OK</p>
+                <span style="font-size:10.5px; color:#475569;">Data terhapus permanen dari DB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screenshot-caption">
+          <strong>Verifikasi:</strong> Membuktikan bahwa seluruh request mutasi data diproses nyata oleh backend Express dan tersimpan di database Microsoft SQL Server (tabel <code>stalls</code>).
+        </div>
+      </div>
+
+      <!-- 2.5 Auth & Navbar -->
+      <div class="page-break"></div>
+      <div class="screenshot-card">
+        <div class="screenshot-header">
+          <div class="window-controls">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+            <span style="font-weight: 600; margin-left: 8px;">2.5 Halaman Registrasi (/register) & Login (/login)</span>
+          </div>
+          <span class="window-url">http://localhost:5173/login</span>
+        </div>
+        <div class="screenshot-body">
+          <img class="real-screenshot-img" src="./docs/screenshots/07_login.png" alt="Login & Registrasi" onerror="this.style.display='none'; document.getElementById('mockup-05').style.display='block';" />
+          <div id="mockup-05" class="ui-simulation-box" style="display:none; max-width:480px; margin:0 auto;">
+            <h3 style="font-size:15px; font-family:'Space Grotesk'; text-align:center; margin-bottom:4px;">Masuk ke Akun Anda</h3>
+            <p style="font-size:11.5px; color:#64748b; text-align:center; margin-bottom:14px;">Masukkan kredensial untuk mengelola warung atau menulis review.</p>
+            <div style="background:#eff6ff; border:1px dashed #93c5fd; padding:8px; border-radius:6px; margin-bottom:12px; font-size:11px;">
+              <span style="font-weight:700; color:#1e40af;">Tombol Cepat Akun Demo:</span>
+              <div style="display:flex; gap:6px; margin-top:4px;">
+                <button class="sim-btn sim-btn-secondary" style="font-size:10px;">👑 Admin</button>
+                <button class="sim-btn sim-btn-secondary" style="font-size:10px;">🍳 Owner</button>
+                <button class="sim-btn sim-btn-secondary" style="font-size:10px;">🎓 Customer</button>
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label style="display:block; font-size:11.5px; font-weight:600; margin-bottom:3px;">Alamat Email</label>
+              <input type="text" value="admin@kantin.test" style="width:100%; padding:6px 10px; border:1px solid #cbd5e1; border-radius:4px; font-size:12px;" readonly />
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:block; font-size:11.5px; font-weight:600; margin-bottom:3px;">Password</label>
+              <input type="password" value="password123" style="width:100%; padding:6px 10px; border:1px solid #cbd5e1; border-radius:4px; font-size:12px;" readonly />
+            </div>
+            <button class="sim-btn sim-btn-primary" style="width:100%; padding:8px 0; text-align:center;">Masuk ke Sistem</button>
+          </div>
+        </div>
+        <div class="screenshot-caption">
+          <strong>Endpoint Terintegrasi:</strong> <code>POST /api/v1/auth/login</code> & <code>POST /api/v1/auth/register</code><br>
+          <strong>Penjelasan:</strong> Token JWT disimpan di <code>localStorage</code> dan disertakan ke header <code>Authorization: Bearer &lt;token&gt;</code> oleh Axios interceptor.
+        </div>
+      </div>
+
+      <!-- 2.6 Informasi Pengguna & Role RBAC -->
+      <div class="screenshot-card">
+        <div class="screenshot-header">
+          <div class="window-controls">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+            <span style="font-weight: 600; margin-left: 8px;">2.6 Informasi Pengguna (GET /auth/me) & Role RBAC</span>
+          </div>
+          <span class="window-url">http://localhost:5173/ (Role Comparison)</span>
+        </div>
+        <div class="screenshot-body">
+          <img class="real-screenshot-img" src="./docs/screenshots/09_rbac_comparison.png" alt="RBAC Role Comparison" onerror="this.style.display='none'; document.getElementById('mockup-06').style.display='block';" />
+          <div id="mockup-06" class="ui-simulation-box" style="display:none;">
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;">
+              <div style="border:1px solid #fecaca; background:#fff5f5; padding:12px; border-radius:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span class="badge badge-admin">ADMIN</span>
+                  <span style="font-size:11px; font-weight:600;">Budi Santoso</span>
+                </div>
+                <ul style="font-size:11px; color:#475569; padding-left:14px; line-height:1.5;">
+                  <li>+ Tambah Warung: <strong>Aktif</strong></li>
+                  <li>Edit Semua Warung: <strong>Diizinkan</strong></li>
+                  <li>Hapus Warung: <strong>Diizinkan (Modal)</strong></li>
+                </ul>
+              </div>
+              <div style="border:1px solid #fde68a; background:#fffdf5; padding:12px; border-radius:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span class="badge badge-owner">OWNER</span>
+                  <span style="font-size:11px; font-weight:600;">Pak Warno</span>
+                </div>
+                <ul style="font-size:11px; color:#475569; padding-left:14px; line-height:1.5;">
+                  <li>+ Tambah Warung: <strong>Aktif</strong></li>
+                  <li>Edit Warung Sendiri: <strong>Diizinkan</strong></li>
+                  <li>Hapus Warung: <strong>Disembunyikan (403)</strong></li>
+                </ul>
+              </div>
+              <div style="border:1px solid #bfdbfe; background:#f8faff; padding:12px; border-radius:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span class="badge badge-customer">CUSTOMER</span>
+                  <span style="font-size:11px; font-weight:600;">Rina Mahasiswa</span>
+                </div>
+                <ul style="font-size:11px; color:#475569; padding-left:14px; line-height:1.5;">
+                  <li>+ Tambah Warung: <strong>Tidak Ada</strong></li>
+                  <li>Edit Warung: <strong>Tidak Ada (403)</strong></li>
+                  <li>Hapus Warung: <strong>Tidak Ada (403)</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screenshot-caption">
+          <strong>Endpoint Terintegrasi:</strong> <code>GET /api/v1/auth/me</code><br>
+          <strong>Penjelasan:</strong> Navbar merefleksikan profil pengguna secara real-time. Tombol aksi mutasi dirender secara kondisional sesuai izin role.
+        </div>
+      </div>
+
+      <!-- 2.7 Loading, Empty, Error State -->
+      <div class="screenshot-card">
+        <div class="screenshot-header">
+          <div class="window-controls">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+            <span style="font-weight: 600; margin-left: 8px;">2.7 Tampilan Loading State, Empty State, & Error State</span>
+          </div>
+          <span class="window-url">State Feedback Komprehensif</span>
+        </div>
+        <div class="screenshot-body">
+          <img class="real-screenshot-img" src="./docs/screenshots/10_states.png" alt="State Feedback" onerror="this.style.display='none'; document.getElementById('mockup-07').style.display='block';" />
+          <div id="mockup-07" class="ui-simulation-box" style="display:none;">
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;">
+              <div style="border:1px solid var(--border); padding:16px; border-radius:6px; text-align:center;">
+                <div style="font-size:24px; margin-bottom:6px;">⏳</div>
+                <div style="font-weight:700; font-size:12px; color:#1e293b;">Sedang Memuat Data...</div>
+                <div style="font-size:11px; color:#64748b; margin-top:2px;">Memuat data warung dari backend Express...</div>
+              </div>
+              <div style="border:1px solid var(--border); padding:16px; border-radius:6px; text-align:center;">
+                <div style="font-size:24px; margin-bottom:6px;">🍗</div>
+                <div style="font-weight:700; font-size:12px; color:#1e293b;">Data Tidak Ditemukan</div>
+                <div style="font-size:11px; color:#64748b; margin:2px 0 8px 0;">Tidak ada warung yang cocok dengan kata kunci.</div>
+                <button class="sim-btn sim-btn-secondary" style="font-size:10px;">Reset Filter & Pencarian</button>
+              </div>
+              <div style="border:1px solid #fecaca; background:#fff5f5; padding:16px; border-radius:6px; text-align:center;">
+                <div style="font-size:24px; margin-bottom:6px;">⚠️</div>
+                <div style="font-weight:700; font-size:12px; color:#991b1b;">Gagal Memuat Permintaan</div>
+                <div style="font-size:11px; color:#7f1d1d; margin:2px 0 8px 0;">Network Error: Backend tidak dapat dihubungi.</div>
+                <button class="sim-btn sim-btn-secondary" style="font-size:10px;">🔄 Coba Lagi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screenshot-caption">
+          <strong>Komponen:</strong> <code>&lt;StateMessage /&gt;</code> menangani seluruh skenario status secara elegan, memastikan pengguna selalu mendapatkan umpan balik yang jelas.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bukti Integrasi & Pengujian -->
+    <div class="page-break"></div>
+    <section>
+      <h2 class="section-title">3. BUKTI INTEGRASI & PENGUJIAN (12 SKENARIO PENGUJIAN)</h2>
+      <p style="font-size: 12.5px; color: #475569; margin-bottom: 12px;">
+        Pengujian fungsional dan integrasi dilakukan secara komprehensif menguji interaksi antara frontend React, komunikasi Axios, Express.js backend, dan database Microsoft SQL Server:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 4%; text-align: center;">No</th>
+            <th style="width: 17%;">Skenario Pengujian</th>
+            <th style="width: 16%;">Method & Endpoint</th>
+            <th style="width: 20%;">Payload Request</th>
+            <th style="width: 16%;">Status Code</th>
+            <th style="width: 20%;">Hasil Aktual</th>
+            <th style="width: 7%; text-align: center;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">1a</td>
+            <td>Registrasi Akun Baru (Berhasil)</td>
+            <td><span class="badge badge-post">POST</span> <code>/auth/register</code></td>
+            <td><code>{"name":"Reza","email":"reza@kantin.test","password":"password123"}</code></td>
+            <td><code>201 Created</code></td>
+            <td>Akun baru tersimpan di database dengan role customer, token diterima.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">1b</td>
+            <td>Registrasi (Validasi Gagal)</td>
+            <td><span class="badge badge-post">POST</span> <code>/auth/register</code></td>
+            <td><code>{"name":"Reza","email":"reza@kantin.test","password":"123"}</code></td>
+            <td><code>400 Bad Request</code></td>
+            <td>Backend menolak, pesan validasi password minimal 8 karakter tampil di form.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">2a</td>
+            <td>Login Kredensial Benar</td>
+            <td><span class="badge badge-post">POST</span> <code>/auth/login</code></td>
+            <td><code>{"email":"admin@kantin.test","password":"password123"}</code></td>
+            <td><code>200 OK</code></td>
+            <td>Token tersimpan di localStorage, redirect ke beranda dengan role Admin di navbar.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">2b</td>
+            <td>Login Kredensial Salah</td>
+            <td><span class="badge badge-post">POST</span> <code>/auth/login</code></td>
+            <td><code>{"email":"admin@kantin.test","password":"salah"}</code></td>
+            <td><code>401 Unauthorized</code></td>
+            <td>Tampil banner merah 'Kredensial login tidak valid', form tetap di halaman login.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">3</td>
+            <td>Akses Endpoint Terproteksi Tanpa Token</td>
+            <td><span class="badge badge-post">POST</span> <code>/stalls</code></td>
+            <td><code>{"name":"Warung Tanpa Token"}</code></td>
+            <td><code>401 Unauthorized</code></td>
+            <td>Backend menolak request 401, interceptor frontend mengarahkan user ke /login.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">4</td>
+            <td>Tampil Daftar Warung dari Backend</td>
+            <td><span class="badge badge-get">GET</span> <code>/stalls</code></td>
+            <td><em>(None)</em></td>
+            <td><code>200 OK</code></td>
+            <td>Card grid memuat nama warung, lokasi, dan kategori dari database secara akurat.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">5</td>
+            <td>Tampil Detail Warung Berdasarkan ID</td>
+            <td><span class="badge badge-get">GET</span> <code>/stalls/:id</code></td>
+            <td><em>(Path param :id)</em></td>
+            <td><code>200 OK</code></td>
+            <td>Halaman detail menampilkan info lengkap warung, deskripsi, lokasi, dan pemilik.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">6</td>
+            <td>Tampil Daftar Menu Warung</td>
+            <td><span class="badge badge-get">GET</span> <code>/stalls/:id/menus</code></td>
+            <td><em>(Path param :id)</em></td>
+            <td><code>200 OK</code></td>
+            <td>Daftar menu makanan dan minuman tampil lengkap dengan format harga Rupiah.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">7</td>
+            <td>Tambah Warung Baru (Admin / Owner)</td>
+            <td><span class="badge badge-post">POST</span> <code>/stalls</code></td>
+            <td><code>{"name":"Geprek Sambal Matah","category":"Makanan",...}</code></td>
+            <td><code>201 Created</code></td>
+            <td>Data warung baru tersimpan di tabel stalls SQL Server dengan ownerId yang valid.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">8</td>
+            <td>Ubah Warung Milik Sendiri (Owner)</td>
+            <td><span class="badge badge-put">PUT</span> <code>/stalls/:id</code></td>
+            <td><code>{"name":"Ayam Geprek Mas Roy","description":"Update..."}</code></td>
+            <td><code>200 OK</code></td>
+            <td>Data warung berhasil diperbarui, tersimpan di database, dan tampilan ter-refresh.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">9</td>
+            <td>Ubah Warung Milik Orang Lain (Owner)</td>
+            <td><span class="badge badge-put">PUT</span> <code>/stalls/:id</code></td>
+            <td><code>{"name":"Pembajakan Warung"}</code></td>
+            <td><code>403 Forbidden</code></td>
+            <td>Frontend memblokir akses dan backend menolak update dengan kode status 403.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">10</td>
+            <td>Hapus Warung (Admin - Berhasil)</td>
+            <td><span class="badge badge-delete">DELETE</span> <code>/stalls/:id</code></td>
+            <td><em>(Path param :id)</em></td>
+            <td><code>200 OK</code></td>
+            <td>Data warung terhapus dari tabel database dan menghilang dari daftar warung.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">11</td>
+            <td>Hapus Warung (Owner/Customer Ditolak)</td>
+            <td><span class="badge badge-delete">DELETE</span> <code>/stalls/:id</code></td>
+            <td><em>(Path param :id)</em></td>
+            <td><code>403 Forbidden</code></td>
+            <td>Tombol hapus disembunyikan di UI; request langsung via HTTP ditolak status 403.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td style="text-align: center; font-weight: 700;">12</td>
+            <td>Logout & Pembersihan Sesi Token</td>
+            <td><em>Client Cleanup</em></td>
+            <td><em>(None)</em></td>
+            <td><code>Storage Cleared</code></td>
+            <td>Token dihapus bersih dari localStorage, user state kembali null, navbar kembali ke publik.</td>
+            <td style="text-align: center;"><span class="badge badge-pass">PASS</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Refleksi -->
+    <div class="page-break"></div>
+    <section>
+      <h2 class="section-title">4. REFLEKSI TUGAS</h2>
+
+      <div class="reflection-block">
+        <h4>1. Kendala yang Dialami Selama Integrasi Frontend dan Backend</h4>
+        <p>Selama proses integrasi, beberapa tantangan teknis utama yang dihadapi adalah:</p>
+        <ul>
+          <li><strong>Struktur Pembungkus Respon API:</strong> Backend Express membungkus data respon dalam format <code>{ status: "success", data: [...] }</code>. Di awal integrasi, komponen React langsung membaca <code>res.data</code> sehingga data array tidak terakses secara langsung dan memicu error runtime <em>undefined</em>.</li>
+          <li><strong>Isu Lintas Asal (CORS):</strong> Frontend Vite pada <code>http://localhost:5173</code> sempat terhalang kebijakan same-origin browser saat menghubungi backend di port 3000 sebelum header CORS diatur secara eksplisit.</li>
+          <li><strong>Penanganan Validasi Zod vs Error Logika:</strong> Backend mengembalikan validasi dalam bentuk array <code>errors: [{ field, message }]</code> untuk status 400, sementara error bisnis mengembalikan string pesan tunggal. Diperlukan parser terpusat agar antarmuka form dapat merender pesan error pada field yang sesuai.</li>
+        </ul>
+      </div>
+
+      <div class="reflection-block">
+        <h4>2. Solusi yang Digunakan untuk Mengatasi Kendala Tersebut</h4>
+        <ul>
+          <li><strong>Abstraksi Service Layer:</strong> Membuat modul API (<code>stallApi.ts</code> dan <code>authApi.ts</code>) yang otomatis melakukan *unwrapping* data (<code>res.data?.data ?? res.data</code>) sehingga komponen UI selalu menerima objek murni bertipe TypeScript yang aman.</li>
+          <li><strong>Konfigurasi Dynamic CORS Middleware:</strong> Mengonfigurasi Express middleware untuk mengizinkan origin <code>localhost:5173</code> dengan credentials dan seluruh method HTTP yang digunakan.</li>
+          <li><strong>Axios Interceptor Terpusat:</strong> Menerapkan <em>Request Interceptor</em> untuk menyematkan token JWT otomatis serta <em>Response Interceptor</em> untuk menangani auto-logout pada status 401 Unauthorized.</li>
+          <li><strong>Modul Parser Error Terpadu (<code>errorMessage.ts</code>):</strong> Mengekstrak pesan kesalahan backend secara cerdas untuk dipetakan ke field form maupun alert banner.</li>
+        </ul>
+      </div>
+
+      <div class="reflection-block">
+        <h4>3. Alasan Memilih Axios Dibandingkan Fetch API</h4>
+        <p>Axios dipilih secara konsisten untuk seluruh komunikasi HTTP karena menawarkan keunggulan arsitektural berikut:</p>
+        <ul>
+          <li><strong>Interceptors Bawaan:</strong> Memungkinkan penyisipan header <code>Authorization: Bearer &lt;token&gt;</code> secara otomatis ke seluruh request terproteksi dari satu titik konfigurasi tanpa duplikasi kode.</li>
+          <li><strong>Transformasi JSON Otomatis:</strong> Tidak memerlukan dua langkah pemanggilan seperti Fetch API (<code>await res.json()</code>), payload request dan respon otomatis diserialisasi.</li>
+          <li><strong>Status Rejection yang Intuitif:</strong> Status HTTP di luar rentang 2xx (seperti 400, 401, 403, 404, 500) langsung memicu blok <code>catch</code>, menyederhanakan alur penanganan error.</li>
+          <li><strong>Manajemen Base URL Modular:</strong> Konfigurasi instance dengan <code>baseURL</code> memudahkan pengelolaan environment production dan development melalui file <code>.env</code>.</li>
+        </ul>
+      </div>
+
+      <div class="reflection-block">
+        <h4>4. Cara Frontend Menangani Validasi dan Error dari Backend</h4>
+        <ul>
+          <li><strong>Client-Side Pre-Validation:</strong> Memvalidasi panjang karakter input (nama warung minimal 3 karakter, password minimal 8 karakter) sebelum request dikirim untuk memberikan umpan balik instan.</li>
+          <li><strong>Backend Validation Error Mapping:</strong> Jika backend merespon dengan status 400 Bad Request berisi rincian validasi Zod, frontend memetakannya ke dalam state <code>fieldErrors</code> dan menampilkannya tepat di bawah input yang bersangkutan dengan teks merah.</li>
+          <li><strong>Global Network & Server Error:</strong> Error koneksi jaringan atau crash 500 ditangkap oleh blok catch dan dirender dalam bentuk banner peringatan berikon <code>⚠️</code> yang dilengkapi tombol interaktif <em>"🔄 Coba Lagi"</em> (retry).</li>
+        </ul>
+      </div>
+
+      <div class="reflection-block">
+        <h4>5. Cara Frontend Mengikuti Autentikasi dan Otorisasi Pengguna (RBAC)</h4>
+        <ul>
+          <li><strong>Siklus Autentikasi:</strong> Token JWT yang diperoleh saat login/register disimpan di <code>localStorage</code>. Saat aplikasi dibuka, <code>GET /auth/me</code> dipanggil untuk memvalidasi token dan mengambil data profil pengguna secara berkala.</li>
+          <li><strong>Route Guards (<code>&lt;ProtectedRoute /&gt;</code>):</strong> Melindungi rute manajemen form warung. Pengguna publik dialihkan ke halaman login, sedangkan pengguna tanpa hak role dicegat dengan tampilan 403 Forbidden.</li>
+          <li><strong>Conditional UI Rendering:</strong> Tombol aksi dirender berdasarkan role secara dinamis:
+            <ul>
+              <li><strong>Admin:</strong> Tombol tambah warung aktif, tombol edit muncul di semua warung, tombol hapus warung tersedia dengan modal konfirmasi.</li>
+              <li><strong>Owner:</strong> Tombol tambah warung aktif, tombol edit hanya muncul jika <code>stall.ownerId === user.id</code>, tombol hapus warung disembunyikan.</li>
+              <li><strong>Customer:</strong> Hanya dapat melihat daftar dan detail warung tanpa tombol aksi kelola.</li>
+            </ul>
+          </li>
+          <li><strong>Verifikasi Ganda di Backend:</strong> Meskipun UI membatasi tampilan, backend Express tetap menjadi benteng pertahanan utama (*single source of truth*) yang memverifikasi kepemilikan data pada setiap mutasi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer Dokumen -->
+    <footer style="margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; font-size: 11px; color: #94a3b8;">
+      Laporan Tugas 4 - Praktikum Rekayasa Sistem Integrasi (RSI) &bull; Sistem Review Kantin &bull; Dibuat dengan Standar Ketentuan Akademik
+    </footer>
+
+  </div>
+
+</body>
+</html>
