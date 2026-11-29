@@ -57,6 +57,15 @@ export function Navbar() {
             </NavLink>
           )}
 
+          {user?.role === 'admin' && (
+           <NavLink
+              to="/admin/audit-logs"
+              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+          >
+              Audit Log
+            </NavLink>
+        )}
+
           {/* Tombol Toggle Dark/Light Mode */}
           <button
             type="button"

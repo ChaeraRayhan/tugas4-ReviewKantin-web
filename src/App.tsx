@@ -7,6 +7,7 @@ import StallFormPage from './pages/StallFormPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import NotFoundPage from './pages/NotFoundPage';
+import AuditLogPage from './pages/AuditLogPage';
 
 export default function App() {
   return (
@@ -24,6 +25,10 @@ export default function App() {
           <Route element={<ProtectedRoute allowedRoles={['admin', 'owner']} />}>
             <Route path="/stalls/new" element={<StallFormPage mode="create" />} />
             <Route path="/stalls/:id/edit" element={<StallFormPage mode="edit" />} />
+          </Route>
+
+          <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+            <Route path="/admin/audit-logs" element={<AuditLogPage />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />

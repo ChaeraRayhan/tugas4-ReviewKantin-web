@@ -73,3 +73,31 @@ export interface LoginResponse {
   token: string;
   user: User;
 }
+
+export interface AuditLog {
+  id: number;
+  userId: number;
+  userName: string;
+  userEmail: string;
+  action: string;
+  targetTable: string;
+  targetId: number;
+  metadata: Record<string, unknown> | string | null;
+  createdAt: string;
+}
+
+export interface AuditLogFilter {
+  page?: number;
+  pageSize?: number;
+  action?: string;
+  targetTable?: string;
+  targetId?: number;
+  userId?: number;
+  from?: string;
+  to?: string;
+}
+
+export interface AuditLogListResponse {
+  items: AuditLog[];
+  pagination: { page: number; pageSize: number; total: number; totalPages: number };
+}
