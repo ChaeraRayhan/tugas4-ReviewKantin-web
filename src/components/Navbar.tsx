@@ -27,8 +27,8 @@ export function Navbar() {
 
   const toggleTheme = () => setIsDark((prev) => !prev);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate('/login');
   };
 

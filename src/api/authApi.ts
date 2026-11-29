@@ -22,4 +22,5 @@ export const authApi = {
       const data = res?.data ?? res;
       return (data?.user ?? data) as User;
     }),
+  logout: () => api.post('/auth/logout').then((r) => r.data),
 };
